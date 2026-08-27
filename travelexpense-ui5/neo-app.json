@@ -1,0 +1,36 @@
+{
+  "welcomeFile": "/index.html",
+  "routes": [
+    {
+      "path": "/destinations/travelexpense_backend",
+      "target": {
+        "type": "destination",
+        "name": "travelexpense_backend",
+        "entryPath": "/services"
+      },
+      "description": "Travel & Expense XSC backend (OData service + XSJS action endpoints), reached only through the 'travelexpense_backend' destination - never by hostname."
+    },
+    {
+      "path": "/resources",
+      "target": {
+        "type": "service",
+        "name": "sapui5",
+        "entryPath": "/resources"
+      },
+      "description": "SAPUI5 runtime resources"
+    },
+    {
+      "path": "/test-resources",
+      "target": {
+        "type": "service",
+        "name": "sapui5",
+        "entryPath": "/test-resources"
+      },
+      "description": "SAPUI5 test resources"
+    }
+  ],
+  "sendWelcomeFileRedirect": true,
+  "logout": {
+    "logoutEndpoint": "/j_spring_security_logout"
+  }
+}

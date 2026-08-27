@@ -1,0 +1,12 @@
+<mvc:View
+    controllerName="travelexpense.ui.controller.NotFound"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <MessagePage
+        title="{i18n>appTagline}"
+        text="{i18n>notFoundText}"
+        description=""
+        icon="sap-icon://document-text"
+        showNavButton="true"
+        navButtonPress="onNavBack"/>
+</mvc:View>

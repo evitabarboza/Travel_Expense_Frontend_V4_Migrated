@@ -1,0 +1,81 @@
+<mvc:View
+    controllerName="travelexpense.ui.controller.ExpenseApprovals"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page title="{i18n>expenseApprovalsTitle}" showNavButton="false">
+        <headerContent>
+            <Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" press="onRefresh"/>
+        </headerContent>
+        <content>
+            <VBox class="sapUiResponsiveMargin">
+
+                <Panel headerText="{i18n>sectionPendingClaims}" expandable="false" class="sapUiResponsiveMargin">
+                    <Table
+                        id="pendingClaimsTable"
+                        items="{
+                            path: '/ExpenseClaims',
+                            parameters: { expand: 'TravelRequest' },
+                            filters: [{path: 'STATUS', operator: 'EQ', value1: 'Pending'}],
+                            sorter: { path: 'EXPENSE_ID' }
+                        }"
+                        noDataText="{i18n>noPendingExpenseClaims}">
+                        <columns>
+                            <Column><Text text="{i18n>colExpenseId}"/></Column>
+                            <Column><Text text="{i18n>colTravelRequestId}"/></Column>
+                            <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colExpenseDate}"/></Column>
+                            <Column><Text text="{i18n>colExpenseType}"/></Column>
+                            <Column hAlign="End"><Text text="{i18n>colRequestedAmount}"/></Column>
+                            <Column hAlign="Center"><Text text="{i18n>colActions}"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <ObjectIdentifier title="{EXPENSE_ID}"/>
+                                    <Text text="{TRAVEL_REQUEST_ID}"/>
+                                    <Text text="{path: 'EXPENSE_DATE', formatter: '.formatter.shortDate'}"/>
+                                    <Text text="{EXPENSE_TYPE}"/>
+                                    <ObjectNumber number="{path: 'REQUESTED_AMOUNT', formatter: '.formatter.currency'}"/>
+                                    <HBox justifyContent="Center">
+                                        <Button text="{i18n>btnRejectClaim}" type="Reject" class="sapUiTinyMarginEnd" press="onRejectClaimPress"/>
+                                        <Button text="{i18n>btnApproveClaim}" type="Accept" press="onApproveClaimPress"/>
+                                    </HBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+                <Panel headerText="{i18n>sectionOverLimit}" expandable="false" class="sapUiResponsiveMargin">
+                    <Table id="overLimitTable" items="{overlimit>/}" noDataText="{i18n>noOverLimitExpenses}">
+                        <columns>
+                            <Column><Text text="{i18n>colExpenseId}"/></Column>
+                            <Column><Text text="{i18n>colTravelRequestId}"/></Column>
+                            <Column><Text text="{i18n>colEmployeeName}"/></Column>
+                            <Column><Text text="{i18n>colExpenseType}"/></Column>
+                            <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colExpenseDate}"/></Column>
+                            <Column hAlign="End"><Text text="{i18n>colRequestedAmount}"/></Column>
+                            <Column hAlign="End"><Text text="{i18n>colApprovedAmount}"/></Column>
+                            <Column hAlign="End"><Text text="{i18n>colPolicyCap}"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{overlimit>EXPENSE_ID}"/>
+                                    <Text text="{overlimit>TRAVEL_REQUEST_ID}"/>
+                                    <Text text="{overlimit>EMPLOYEE_NAME}"/>
+                                    <Text text="{overlimit>EXPENSE_TYPE}"/>
+                                    <Text text="{path: 'overlimit>EXPENSE_DATE', formatter: '.formatter.shortDate'}"/>
+                                    <ObjectNumber number="{path: 'overlimit>REQUESTED_AMOUNT', formatter: '.formatter.currency'}" state="Error"/>
+                                    <ObjectNumber number="{path: 'overlimit>APPROVED_AMOUNT', formatter: '.formatter.currency'}"/>
+                                    <ObjectNumber number="{path: 'overlimit>POLICY_CAP', formatter: '.formatter.currency'}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

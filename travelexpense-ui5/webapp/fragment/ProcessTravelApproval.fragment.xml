@@ -1,0 +1,27 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+    <Dialog
+        id="processTravelApprovalDialog"
+        title="{i18n>processApprovalTitle}"
+        contentWidth="26rem">
+        <content>
+            <l:VerticalLayout class="sapUiContentPadding" width="100%">
+                <Text id="ptaSummaryText" class="sapUiSmallMarginBottom"/>
+
+                <Label id="ptaAdvanceLabel" text="{i18n>fieldAdvanceApproved}"/>
+                <Input id="ptaAdvanceApprovedInput" type="Number" width="100%" placeholder="0.00"/>
+
+                <Label text="{i18n>comments}"/>
+                <TextArea id="ptaCommentsInput" rows="2" width="100%"/>
+            </l:VerticalLayout>
+        </content>
+        <beginButton>
+            <Button id="ptaConfirmButton" text="{i18n>ok}" type="Emphasized" press="onConfirmProcessDialog"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>cancel}" press="onCancelProcessDialog"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

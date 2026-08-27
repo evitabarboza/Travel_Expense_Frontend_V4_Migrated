@@ -1,0 +1,34 @@
+specVersion: "4.0"
+metadata:
+  name: travelexpense.ui
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        backend:
+          - path: /sap
+            url: https://incture-common-neo-cf-poc-travelexpense-backend-srv.cfapps.eu10-004.hana.ondemand.com
+            destination: TE_Backend
+          - path: /destinations/travelexpense_backend
+            destination: TE_Backend
+            url: https://incture-common-neo-cf-poc-travelexpense-backend-srv.cfapps.eu10-004.hana.ondemand.com
+            pathPrefix: /services
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: travelexpense.ui
+        ui5Theme: sap_horizon

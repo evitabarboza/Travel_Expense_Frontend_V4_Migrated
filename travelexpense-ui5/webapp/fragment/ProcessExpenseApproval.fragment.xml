@@ -1,0 +1,24 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+    <Dialog
+        id="processExpenseApprovalDialog"
+        title="{i18n>processExpenseApprovalTitle}"
+        contentWidth="24rem">
+        <content>
+            <l:VerticalLayout class="sapUiContentPadding" width="100%">
+                <Text id="peaSummaryText" class="sapUiSmallMarginBottom"/>
+
+                <Label id="peaApprovedAmountLabel" text="{i18n>colApprovedAmount}"/>
+                <Input id="peaApprovedAmountInput" type="Number" width="100%" placeholder="0.00"/>
+            </l:VerticalLayout>
+        </content>
+        <beginButton>
+            <Button id="peaConfirmButton" text="{i18n>ok}" type="Emphasized" press="onConfirmExpenseApproval"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>cancel}" press="onCancelExpenseApproval"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

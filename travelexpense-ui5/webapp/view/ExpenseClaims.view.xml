@@ -1,0 +1,58 @@
+<mvc:View
+    controllerName="travelexpense.ui.controller.ExpenseClaims"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page title="{i18n>expenseClaimsTitle}" showNavButton="false">
+        <headerContent>
+            <Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" press="onRefresh"/>
+        </headerContent>
+        <content>
+            <Table
+                id="expenseClaimsTable"
+                items="{
+                    path: '/ExpenseClaims',
+                    parameters: { expand: 'TravelRequest' },
+                    sorter: { path: 'EXPENSE_ID', descending: true }
+                }"
+                growing="true"
+                growingThreshold="25"
+                noDataText="{i18n>noExpenseClaimsList}"
+                class="sapUiResponsiveMargin">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="{i18n>expenseClaimsTitle}" level="H2"/>
+                        <ToolbarSpacer/>
+                        <Button text="{i18n>newExpenseClaim}" type="Emphasized" icon="sap-icon://add" press="onNewExpenseClaim"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column><Text text="{i18n>colExpenseId}"/></Column>
+                    <Column><Text text="{i18n>colTravelRequestId}"/></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colPurpose}"/></Column>
+                    <Column><Text text="{i18n>colExpenseDate}"/></Column>
+                    <Column><Text text="{i18n>colExpenseType}"/></Column>
+                    <Column hAlign="End"><Text text="{i18n>colRequestedAmount}"/></Column>
+                    <Column hAlign="End"><Text text="{i18n>colApprovedAmount}"/></Column>
+                    <Column><Text text="{i18n>colStatus}"/></Column>
+                    <Column><Text text="{i18n>colPolicyFlag}"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation" press="onOpenTravelRequest">
+                        <cells>
+                            <ObjectIdentifier title="{EXPENSE_ID}"/>
+                            <Text text="{TRAVEL_REQUEST_ID}"/>
+                            <Text text="{TravelRequest/PURPOSE}"/>
+                            <Text text="{path: 'EXPENSE_DATE', formatter: '.formatter.shortDate'}"/>
+                            <Text text="{EXPENSE_TYPE}"/>
+                            <ObjectNumber number="{path: 'REQUESTED_AMOUNT', formatter: '.formatter.currency'}"/>
+                            <ObjectNumber number="{path: 'APPROVED_AMOUNT', formatter: '.formatter.currency'}"/>
+                            <ObjectStatus text="{STATUS}" state="{path: 'STATUS', formatter: '.formatter.statusState'}"/>
+                            <ObjectStatus text="{path: 'POLICY_FLAG', formatter: '.formatter.policyFlagText'}" state="{path: 'POLICY_FLAG', formatter: '.formatter.policyFlagState'}" visible="{= !!${POLICY_FLAG} }"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,40 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+    <Dialog
+        id="newExpenseClaimDialog"
+        title="{i18n>newExpenseClaimTitle}"
+        contentWidth="28rem">
+        <content>
+            <l:VerticalLayout class="sapUiContentPadding" width="100%">
+                <Label text="{i18n>fieldTravelRequest}" required="true"/>
+                <Select id="necTravelRequestSelect" width="100%" forceSelection="false"
+                    items="{path: '/TravelRequests', sorter: { path: 'TRAVEL_REQUEST_ID', descending: true } }">
+                    <core:Item key="{TRAVEL_REQUEST_ID}" text="{TRAVEL_REQUEST_ID} - {PURPOSE} ({STATUS})"/>
+                </Select>
+
+                <Label text="{i18n>fieldExpenseDate}" required="true"/>
+                <DatePicker id="necExpenseDatePicker" width="100%" valueFormat="yyyy-MM-dd" displayFormat="medium"/>
+
+                <Label text="{i18n>fieldExpenseType}" required="true"/>
+                <Select id="necExpenseTypeSelect" width="100%" selectedKey="Hotel">
+                    <core:Item key="Hotel" text="Hotel"/>
+                    <core:Item key="Food" text="Food"/>
+                    <core:Item key="Travel" text="Travel"/>
+                    <core:Item key="Fuel" text="Fuel"/>
+                    <core:Item key="Other" text="Other"/>
+                </Select>
+
+                <Label text="{i18n>fieldRequestedAmount}" required="true"/>
+                <Input id="necRequestedAmountInput" type="Number" width="100%" placeholder="0.00"/>
+            </l:VerticalLayout>
+        </content>
+        <beginButton>
+            <Button text="{i18n>save}" type="Emphasized" press="onSaveNewExpenseClaim"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>cancel}" press="onCancelNewExpenseClaim"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

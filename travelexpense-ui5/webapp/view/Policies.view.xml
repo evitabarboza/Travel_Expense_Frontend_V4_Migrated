@@ -1,0 +1,40 @@
+<mvc:View
+    controllerName="travelexpense.ui.controller.Policies"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page title="{i18n>policiesTitle}" showNavButton="false">
+        <headerContent>
+            <Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" press="onRefresh"/>
+        </headerContent>
+        <content>
+            <Table id="policiesTable" items="{path: '/ExpensePolicies', sorter: {path: 'POLICY_ID'}}" noDataText="{i18n>none}" class="sapUiResponsiveMargin">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="{i18n>policiesTitle}" level="H2"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column><Text text="{i18n>colPolicyId}"/></Column>
+                    <Column><Text text="{i18n>colPolicyName}"/></Column>
+                    <Column><Text text="{i18n>colTravelType}"/></Column>
+                    <Column><Text text="{i18n>colExpenseType}"/></Column>
+                    <Column><Text text="{i18n>colReceiptRequired}"/></Column>
+                    <Column hAlign="End"><Text text="{i18n>colMaxAmount}"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{POLICY_ID}"/>
+                            <Text text="{POLICY_NAME}"/>
+                            <Text text="{TRAVEL_TYPE}"/>
+                            <Text text="{EXPENSE_TYPE}"/>
+                            <Text text="{path: 'RECEIPT_REQUIRED', formatter: '.formatter.yesNo'}"/>
+                            <ObjectNumber number="{path: 'MAX_AMOUNT_ALLOWED', formatter: '.formatter.currency'}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,131 @@
+<mvc:View
+    controllerName="travelexpense.ui.controller.TravelRequestDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <Page title="{path: 'TRAVEL_REQUEST_ID', formatter: '.formatter.requestTitle'}" showNavButton="true" navButtonPress="onNavBack" busyIndicatorDelay="0">
+        <headerContent>
+            <ObjectStatus text="{STATUS}" state="{path: 'STATUS', formatter: '.formatter.statusState'}" icon="{path: 'STATUS', formatter: '.formatter.statusIcon'}" class="sapUiSmallMarginEnd"/>
+            <Button text="{i18n>btnSubmitRequest}" type="Emphasized" visible="{path: 'STATUS', formatter: '.formatter.submitEnabled'}" press="onSubmitTravelRequest"/>
+            <Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" press="onRefresh"/>
+        </headerContent>
+        <content>
+            <VBox class="sapUiResponsiveMargin">
+
+                <Panel headerText="{i18n>sectionDetails}" expandable="false" class="sapUiResponsiveMargin">
+                    <f:SimpleForm layout="ResponsiveGridLayout" editable="false" labelSpanL="4" labelSpanM="4" columnsL="2" columnsM="2">
+                        <Label text="{i18n>fieldEmployee}"/>
+                        <Text text="{Employee/NAME} ({Employee/EMAIL})"/>
+
+                        <Label text="{i18n>fieldPurpose}"/>
+                        <Text text="{PURPOSE}"/>
+
+                        <Label text="{i18n>fieldTravelType}"/>
+                        <Text text="{TRAVEL_TYPE}"/>
+
+                        <Label text="{i18n>colRoute}"/>
+                        <Text text="{SOURCE} → {DESTINATION}"/>
+
+                        <Label text="{i18n>fieldStartDate}"/>
+                        <Text text="{path: 'START_DATE', formatter: '.formatter.shortDate'}"/>
+
+                        <Label text="{i18n>fieldEndDate}"/>
+                        <Text text="{path: 'END_DATE', formatter: '.formatter.shortDate'}"/>
+
+                        <Label text="{i18n>fieldEstimatedCost}"/>
+                        <ObjectNumber number="{path: 'ESTIMATED_COST', formatter: '.formatter.currency'}"/>
+
+                        <Label text="{i18n>fieldAdvanceRequired}"/>
+                        <Text text="{path: 'ADVANCE_REQUIRED', formatter: '.formatter.yesNo'}"/>
+
+                        <Label text="{i18n>fieldAdvanceAmount}"/>
+                        <ObjectNumber number="{path: 'ADVANCE_AMOUNT_REQUESTED', formatter: '.formatter.currency'}"/>
+
+                        <Label text="Advance Approved"/>
+                        <ObjectNumber number="{path: 'ADVANCE_AMOUNT_APPROVED', formatter: '.formatter.currency'}"/>
+
+                        <Label text="{i18n>colReimbursed}"/>
+                        <ObjectNumber number="{path: 'REIMBURSED_AMOUNT', formatter: '.formatter.currency'}" state="Success"/>
+                    </f:SimpleForm>
+                </Panel>
+
+                <Panel headerText="{i18n>sectionApproval}" expandable="false" class="sapUiResponsiveMargin"
+                    visible="{= ${STATUS} === 'Waiting for Manager Approval' || ${STATUS} === 'Waiting for Finance Approval' }">
+                    <f:SimpleForm layout="ResponsiveGridLayout" editable="true" labelSpanL="4" labelSpanM="4" columnsL="1" columnsM="1">
+                        <Label text="{i18n>fieldStage}"/>
+                        <Text text="{path: 'STATUS', formatter: '.formatter.stageLabel'}"/>
+
+                        <Label text="{i18n>fieldAdvanceApproved}" visible="{path: 'STATUS', formatter: '.formatter.isFinanceStage'}"/>
+                        <Input id="advanceApprovedInput" type="Number" placeholder="{path: 'ADVANCE_AMOUNT_REQUESTED', formatter: '.formatter.currency'}" visible="{path: 'STATUS', formatter: '.formatter.isFinanceStage'}"/>
+
+                        <Label text="{i18n>comments}"/>
+                        <TextArea id="approvalCommentsInput" rows="2" width="100%"/>
+                    </f:SimpleForm>
+                    <Toolbar>
+                        <ToolbarSpacer/>
+                        <Button text="{i18n>btnReject}" type="Reject" press="onRejectTravelRequest"/>
+                        <Button text="{i18n>btnApprove}" type="Accept" press="onApproveTravelRequest"/>
+                    </Toolbar>
+                </Panel>
+
+                <Panel headerText="{i18n>sectionExpenseClaims}" expandable="false" class="sapUiResponsiveMargin">
+                    <Table id="subExpenseClaimsTable" items="{ExpenseClaims}" noDataText="{i18n>noExpenseClaims}">
+                        <headerToolbar>
+                            <Toolbar>
+                                <ToolbarSpacer/>
+                                <Button text="{i18n>newExpenseClaim}" icon="sap-icon://add" press="onNewExpenseClaim"/>
+                            </Toolbar>
+                        </headerToolbar>
+                        <columns>
+                            <Column><Text text="{i18n>colExpenseId}"/></Column>
+                            <Column><Text text="{i18n>colExpenseDate}"/></Column>
+                            <Column><Text text="{i18n>colExpenseType}"/></Column>
+                            <Column hAlign="End"><Text text="{i18n>colRequestedAmount}"/></Column>
+                            <Column hAlign="End"><Text text="{i18n>colApprovedAmount}"/></Column>
+                            <Column><Text text="{i18n>colStatus}"/></Column>
+                            <Column><Text text="{i18n>colPolicyFlag}"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <ObjectIdentifier title="{EXPENSE_ID}"/>
+                                    <Text text="{path: 'EXPENSE_DATE', formatter: '.formatter.shortDate'}"/>
+                                    <Text text="{EXPENSE_TYPE}"/>
+                                    <ObjectNumber number="{path: 'REQUESTED_AMOUNT', formatter: '.formatter.currency'}"/>
+                                    <ObjectNumber number="{path: 'APPROVED_AMOUNT', formatter: '.formatter.currency'}"/>
+                                    <ObjectStatus text="{STATUS}" state="{path: 'STATUS', formatter: '.formatter.statusState'}"/>
+                                    <ObjectStatus text="{path: 'POLICY_FLAG', formatter: '.formatter.policyFlagText'}" state="{path: 'POLICY_FLAG', formatter: '.formatter.policyFlagState'}" visible="{= !!${POLICY_FLAG} }"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+                <Panel headerText="{i18n>sectionApprovalHistory}" expandable="false" class="sapUiResponsiveMargin">
+                    <Table id="subApprovalLogTable" items="{path: 'ApprovalLogs', sorter: {path: 'ACTION_DATE', descending: true}}" noDataText="{i18n>noApprovalLogs}">
+                        <columns>
+                            <Column><Text text="{i18n>colApprovalId}"/></Column>
+                            <Column><Text text="{i18n>colApproverRole}"/></Column>
+                            <Column><Text text="{i18n>colAction}"/></Column>
+                            <Column><Text text="{i18n>colActionDate}"/></Column>
+                            <Column><Text text="{i18n>colComments}"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{APPROVAL_ID}"/>
+                                    <Text text="{APPROVER_ROLE}"/>
+                                    <ObjectStatus text="{ACTION}" state="{path: 'ACTION', formatter: '.formatter.statusState'}"/>
+                                    <Text text="{path: 'ACTION_DATE', formatter: '.formatter.shortDate'}"/>
+                                    <Text text="{COMMENTS}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

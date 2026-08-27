@@ -1,0 +1,46 @@
+<mvc:View
+    controllerName="travelexpense.ui.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.tnt"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+    height="100%">
+    <ToolPage id="toolPage">
+        <header>
+            <ToolHeader>
+                <m:Button
+                    icon="sap-icon://menu2"
+                    type="Transparent"
+                    press="onMenuButtonPress"
+                    tooltip="{i18n>menuToggle}"/>
+                <core:Icon
+    src="sap-icon://flight"
+    size="1.5rem"
+    class="sapUiTinyMarginBegin sapUiTinyMarginEnd"/>
+                <m:Title text="{i18n>appTitle}" level="H1"/>
+                <m:ToolbarSpacer/>
+                <m:Text text="{i18n>appTagline}" class="sapUiTinyMarginEnd"/>
+            </ToolHeader>
+        </header>
+        <sideContent>
+            <SideNavigation id="sideNavigation" selectedKey="dashboard" itemSelect="onItemSelect">
+                <!-- Corrected aggregation hierarchy -->
+                <item>
+                    <NavigationList>
+                        <NavigationListItem text="{i18n>navDashboard}" key="dashboard" icon="sap-icon://home"/>
+                        <NavigationListItem text="{i18n>navTravelRequests}" key="travelRequests" icon="sap-icon://journey-arrive"/>
+                        <NavigationListItem text="{i18n>navTravelApprovals}" key="travelApprovals" icon="sap-icon://approvals"/>
+                        <NavigationListItem text="{i18n>navExpenseClaims}" key="expenseClaims" icon="sap-icon://receipt"/>
+                        <NavigationListItem text="{i18n>navExpenseApprovals}" key="expenseApprovals" icon="sap-icon://money-bills"/>
+                        <NavigationListItem text="{i18n>navPolicies}" key="policies" icon="sap-icon://document-text"/>
+                        <NavigationListItem text="{i18n>navEmployees}" key="employees" icon="sap-icon://employee"/>
+                    </NavigationList>
+                </item>
+            </SideNavigation>
+        </sideContent>
+        <mainContents>
+            <m:NavContainer id="appNavContainer" class="travelexpenseNavContainer"/>
+        </mainContents>
+    </ToolPage>
+</mvc:View>

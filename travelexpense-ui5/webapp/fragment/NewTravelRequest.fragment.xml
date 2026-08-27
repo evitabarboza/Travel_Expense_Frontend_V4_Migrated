@@ -1,0 +1,55 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+    <Dialog
+        id="newTravelRequestDialog"
+        title="{i18n>newTravelRequestTitle}"
+        contentWidth="32rem">
+        <content>
+            <l:VerticalLayout class="sapUiContentPadding" width="100%">
+                <Label text="{i18n>fieldEmployee}" required="true"/>
+                <Select id="ntrEmployeeSelect" width="100%" forceSelection="false"
+                    items="{path: '/Employees', sorter: { path: 'NAME' } }">
+                    <core:Item key="{EMPLOYEE_ID}" text="{NAME} ({DEPARTMENT})"/>
+                </Select>
+
+                <Label text="{i18n>fieldPurpose}" required="true"/>
+                <Input id="ntrPurposeInput" width="100%"/>
+
+                <Label text="{i18n>fieldTravelType}" required="true"/>
+                <Select id="ntrTravelTypeSelect" width="100%" selectedKey="Domestic">
+                    <core:Item key="Domestic" text="Domestic"/>
+                    <core:Item key="International" text="International"/>
+                </Select>
+
+                <Label text="{i18n>fieldSource}"/>
+                <Input id="ntrSourceInput" width="100%"/>
+
+                <Label text="{i18n>fieldDestination}" required="true"/>
+                <Input id="ntrDestinationInput" width="100%"/>
+
+                <Label text="{i18n>fieldStartDate}" required="true"/>
+                <DatePicker id="ntrStartDatePicker" width="100%" valueFormat="yyyy-MM-dd" displayFormat="medium"/>
+
+                <Label text="{i18n>fieldEndDate}" required="true"/>
+                <DatePicker id="ntrEndDatePicker" width="100%" valueFormat="yyyy-MM-dd" displayFormat="medium"/>
+
+                <Label text="{i18n>fieldEstimatedCost}"/>
+                <Input id="ntrEstimatedCostInput" type="Number" width="100%" placeholder="0.00"/>
+
+                <Label text="{i18n>fieldAdvanceRequired}"/>
+                <Switch id="ntrAdvanceRequiredSwitch" customTextOn="{i18n>yes}" customTextOff="{i18n>no}" state="false" change="onAdvanceRequiredChange"/>
+
+                <Label text="{i18n>fieldAdvanceAmount}"/>
+                <Input id="ntrAdvanceAmountInput" type="Number" width="100%" placeholder="0.00" enabled="false"/>
+            </l:VerticalLayout>
+        </content>
+        <beginButton>
+            <Button text="{i18n>save}" type="Emphasized" press="onSaveNewTravelRequest"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>cancel}" press="onCancelNewTravelRequest"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

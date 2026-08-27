@@ -1,0 +1,64 @@
+<mvc:View
+    controllerName="travelexpense.ui.controller.TravelRequests"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page title="{i18n>travelRequestsTitle}" showNavButton="false">
+        <headerContent>
+            <Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" press="onRefresh"/>
+        </headerContent>
+        <content>
+            <Table
+                id="travelRequestsTable"
+                items="{
+                    path: '/TravelRequests',
+                    parameters: { expand: 'Employee' },
+                    sorter: { path: 'TRAVEL_REQUEST_ID', descending: true }
+                }"
+                growing="true"
+                growingThreshold="20"
+                noDataText="{i18n>noTravelRequests}"
+                class="sapUiResponsiveMargin">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="{i18n>travelRequestsTitle}" level="H2"/>
+                        <ToolbarSpacer/>
+                        <Button text="{i18n>travelRequestsNew}" type="Emphasized" icon="sap-icon://add" press="onNewTravelRequest"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column><Text text="{i18n>colId}"/></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colEmployee}"/></Column>
+                    <Column><Text text="{i18n>colPurpose}"/></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colTravelType}"/></Column>
+                    <Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>colRoute}"/></Column>
+                    <Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>colStartDate}"/></Column>
+                    <Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>colEndDate}"/></Column>
+                    <Column hAlign="End"><Text text="{i18n>colEstimatedCost}"/></Column>
+                    <Column><Text text="{i18n>colStatus}"/></Column>
+                    <Column hAlign="Center"><Text text="{i18n>colActions}"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation" press="onOpenTravelRequest">
+                        <cells>
+                            <ObjectIdentifier title="{TRAVEL_REQUEST_ID}"/>
+                            <Text text="{Employee/NAME}"/>
+                            <Text text="{PURPOSE}"/>
+                            <Text text="{TRAVEL_TYPE}"/>
+                            <Text text="{SOURCE} → {DESTINATION}"/>
+                            <Text text="{path: 'START_DATE', formatter: '.formatter.shortDate'}"/>
+                            <Text text="{path: 'END_DATE', formatter: '.formatter.shortDate'}"/>
+                            <ObjectNumber number="{path: 'ESTIMATED_COST', formatter: '.formatter.currency'}"/>
+                            <ObjectStatus text="{STATUS}" state="{path: 'STATUS', formatter: '.formatter.statusState'}" icon="{path: 'STATUS', formatter: '.formatter.statusIcon'}"/>
+                            <Button
+                                text="{i18n>btnSubmitRequest}"
+                                type="Emphasized"
+                                visible="{path: 'STATUS', formatter: '.formatter.submitEnabled'}"
+                                press="onSubmitTravelRequest"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

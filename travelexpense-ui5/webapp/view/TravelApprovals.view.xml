@@ -1,0 +1,71 @@
+<mvc:View
+    controllerName="travelexpense.ui.controller.TravelApprovals"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page title="{i18n>travelApprovalsTitle}" showNavButton="false">
+        <headerContent>
+            <Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" press="onRefresh"/>
+        </headerContent>
+        <content>
+            <IconTabBar id="approvalsTabBar" select="onTabSelect" expandable="false" class="sapUiResponsiveMargin">
+                <items>
+                    <IconTabFilter key="MANAGER" text="{i18n>tabManagerQueue}" icon="sap-icon://manager">
+                        <Table id="managerQueueTable" items="{path: '/TravelRequests', parameters: {expand: 'Employee'}, filters: [{path: 'STATUS', operator: 'EQ', value1: 'Waiting for Manager Approval'}]}" noDataText="{i18n>noManagerApprovals}">
+                            <columns>
+                                <Column><Text text="{i18n>colId}"/></Column>
+                                <Column><Text text="{i18n>colEmployee}"/></Column>
+                                <Column><Text text="{i18n>colPurpose}"/></Column>
+                                <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colRoute}"/></Column>
+                                <Column hAlign="End"><Text text="{i18n>colEstimatedCost}"/></Column>
+                                <Column hAlign="Center"><Text text="{i18n>colActions}"/></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <ObjectIdentifier title="{TRAVEL_REQUEST_ID}"/>
+                                        <Text text="{Employee/NAME}"/>
+                                        <Text text="{PURPOSE}"/>
+                                        <Text text="{SOURCE} → {DESTINATION}"/>
+                                        <ObjectNumber number="{path: 'ESTIMATED_COST', formatter: '.formatter.currency'}"/>
+                                        <HBox justifyContent="Center">
+                                            <Button text="{i18n>btnReject}" type="Reject" class="sapUiTinyMarginEnd" press="onRejectPress"/>
+                                            <Button text="{i18n>btnApprove}" type="Accept" press="onApprovePress"/>
+                                        </HBox>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </IconTabFilter>
+                    <IconTabFilter key="FINANCE" text="{i18n>tabFinanceQueue}" icon="sap-icon://money-bills">
+                        <Table id="financeQueueTable" items="{path: '/TravelRequests', parameters: {expand: 'Employee'}, filters: [{path: 'STATUS', operator: 'EQ', value1: 'Waiting for Finance Approval'}]}" noDataText="{i18n>noFinanceApprovals}">
+                            <columns>
+                                <Column><Text text="{i18n>colId}"/></Column>
+                                <Column><Text text="{i18n>colEmployee}"/></Column>
+                                <Column><Text text="{i18n>colPurpose}"/></Column>
+                                <Column hAlign="End"><Text text="{i18n>fieldAdvanceAmount}"/></Column>
+                                <Column hAlign="End"><Text text="{i18n>colEstimatedCost}"/></Column>
+                                <Column hAlign="Center"><Text text="{i18n>colActions}"/></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <ObjectIdentifier title="{TRAVEL_REQUEST_ID}"/>
+                                        <Text text="{Employee/NAME}"/>
+                                        <Text text="{PURPOSE}"/>
+                                        <ObjectNumber number="{path: 'ADVANCE_AMOUNT_REQUESTED', formatter: '.formatter.currency'}"/>
+                                        <ObjectNumber number="{path: 'ESTIMATED_COST', formatter: '.formatter.currency'}"/>
+                                        <HBox justifyContent="Center">
+                                            <Button text="{i18n>btnReject}" type="Reject" class="sapUiTinyMarginEnd" press="onRejectPress"/>
+                                            <Button text="{i18n>btnApprove}" type="Accept" press="onApprovePress"/>
+                                        </HBox>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+    </Page>
+</mvc:View>
